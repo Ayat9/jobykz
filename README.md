@@ -1,21 +1,32 @@
-# React + TypeScript + Vite
+# JobyKZ — оптовый каталог (только фронтенд)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Один проект: **React + Vite**, без сервера и без PHP. Всё работает в браузере.
 
-While this project uses React, Vite supports many popular JS frameworks. [See all the supported frameworks](https://vitejs.dev/guide/#scaffolding-your-first-vite-project).
+- Данные (категории, товары, настройки) — в коде (`resources/js/data.js`)
+- Корзина — в состоянии React и в `localStorage`
+- Оформление заказа — данные сохраняются в `localStorage`, страница «Спасибо»
 
-## Deploy Your Own
+## Запуск
 
-Deploy your own Vite project with Vercel.
-
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/vercel/examples/tree/main/framework-boilerplates/vite-react&template=vite-react)
-
-_Live Example: https://vite-react-example.vercel.app_
-
-### Deploying From Your Terminal
-
-You can deploy your new Vite project with a single command from your terminal using [Vercel CLI](https://vercel.com/download):
-
-```shell
-$ vercel
+```bash
+npm install
+npm run dev
 ```
+
+Откройте в браузере адрес, который покажет Vite (обычно **http://localhost:5173**).
+
+## Сборка для выкладки
+
+```bash
+npm run build
+```
+
+Папка `dist/` — готовый статический сайт. Можно выложить на любой хостинг (Vercel, Netlify, GitHub Pages и т.д.).
+
+## Структура
+
+- `resources/js/data.js` — настройки, категории, товары (можно править)
+- `resources/js/context/CartContext.jsx` — корзина (localStorage)
+- `resources/js/pages/` — страницы: Главная, Каталог, Товар, Корзина, Оформление, Успех
+
+Никакого бэкенда, PHP или Node поднимать не нужно.
